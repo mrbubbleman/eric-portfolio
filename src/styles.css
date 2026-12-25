@@ -1,0 +1,337 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Hanken Grotesk Variable', system-ui, sans-serif;
+  --font-display: 'Marcellus', Georgia, serif;
+  --color-paper: light-dark(#ffffff, #161616);
+  --color-ink: light-dark(#000000, #f5f5f5);
+  --color-muted: light-dark(#636363, #a8a8a8);
+  --color-line: light-dark(#e5e5e5, #333333);
+  --color-soft: light-dark(#f2f2f2, #262626);
+  --color-backdrop: light-dark(#e2e2e2, #000000);
+  --color-accent: light-dark(#1d43c6, #93abff);
+}
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+    scroll-behavior: smooth;
+  }
+  :root[data-theme='light'] { color-scheme: light; }
+  :root[data-theme='dark'] { color-scheme: dark; }
+  :root:has(dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
+
+  body {
+    background: var(--color-backdrop);
+    color: var(--color-ink);
+    font-size: 1.0625rem;
+    line-height: 1.5;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+  strong { font-weight: 500; color: var(--color-ink); }
+  [id] { scroll-margin-top: 2rem; }
+}
+
+@layer components {
+  .column {
+    width: min(100% - 2.5rem, 44rem);
+    margin-inline: auto;
+  }
+  .heading {
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  /* The page is a sheet of paper lying on the backdrop, and the footer is another. */
+  .page {
+    background: var(--color-paper);
+    border-radius: 0 0 2.5rem 2.5rem;
+    min-height: 70vh;
+  }
+  .footer {
+    margin-top: 5rem;
+    padding-block: 3rem 6.5rem;
+    background: light-dark(#f5f5f5, #1c1c1c);
+    border-radius: 2.5rem 2.5rem 0 0;
+  }
+  .rink {
+    width: min(100% - 2.5rem, 68rem);
+    margin: 3rem auto 0;
+    & canvas { border-radius: 14% / 31%; }
+  }
+
+  .logo path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+    animation: draw 0.9s cubic-bezier(0.6, 0, 0.2, 1) backwards;
+    &:nth-child(2) { animation-delay: 0.25s; }
+    &:nth-child(3) { animation-delay: 0.45s; }
+  }
+
+  .link {
+    text-decoration: underline;
+    text-decoration-color: var(--color-muted);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    &:hover { text-decoration-color: currentColor; }
+  }
+  .quiet-link {
+    color: var(--color-muted);
+    &:hover { color: var(--color-ink); }
+  }
+  .chip {
+    display: inline-block;
+    padding: 0.125rem 0.5rem;
+    border-radius: 0.5rem;
+    background: var(--color-soft);
+    color: var(--color-ink);
+    transition: background 0.15s;
+    &:hover { background: var(--color-line); }
+  }
+  .chip-button {
+    cursor: pointer;
+    padding: 0.25rem 0.625rem;
+    border-radius: 0.5rem;
+    background: var(--color-soft);
+    color: var(--color-ink);
+    transition: background 0.15s;
+    &:hover { background: var(--color-line); }
+    &[aria-pressed='true'] { background: var(--color-ink); color: var(--color-paper); }
+  }
+  .footer .chip-button {
+    padding: 0.625rem 1.25rem;
+    border-radius: 99px;
+    background: var(--color-line);
+    touch-action: manipulation;
+    user-select: none;
+  }
+  .pill-button {
+    cursor: pointer;
+    padding: 0.625rem 1.5rem;
+    border-radius: 99px;
+    background: #111;
+    color: #fff;
+    font-weight: 500;
+    box-shadow: 0 6px 20px rgb(0 0 0 / 0.25);
+    &:hover { background: #333; }
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    column-gap: 2rem;
+    margin-inline: -0.75rem;
+    padding: 0.625rem 0.75rem;
+    border-radius: 0.75rem;
+    transition: background 0.15s;
+    &:hover { background: var(--color-soft); }
+  }
+
+  .points {
+    list-style: disc;
+    padding-left: 1.1em;
+    & > li + li { margin-top: 0.6em; }
+    & > li::marker { color: var(--color-muted); }
+  }
+
+  .carousel {
+    --card: min(82vw, 44rem);
+    position: relative;
+    display: flex;
+    gap: 1.25rem;
+    margin-top: 2rem;
+    padding: 0.25rem calc(50% - var(--card) / 2) 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    & > li {
+      flex: 0 0 var(--card);
+      scroll-snap-align: center;
+    }
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    min-height: 21rem;
+    padding: 3.5rem clamp(1.5rem, 6%, 3rem) 2rem;
+    border-radius: 1.5rem;
+    background: var(--color-soft);
+    text-align: center;
+    transition: background 0.2s;
+    &:hover { background: var(--color-line); }
+    &:focus-visible { outline-offset: -4px; }
+  }
+  .dash {
+    cursor: pointer;
+    padding: 0.75rem 0.1875rem;
+    &::before {
+      content: '';
+      display: block;
+      width: 1.75rem;
+      height: 3px;
+      border-radius: 2px;
+      background: light-dark(#d0d0d0, #444);
+      transition: background 0.2s;
+    }
+    &[aria-current='true']::before { background: light-dark(#555, #ddd); }
+  }
+
+  .nav {
+    width: max-content;
+    position: fixed;
+    z-index: 20;
+    left: 50%;
+    bottom: max(1.25rem, env(safe-area-inset-bottom));
+    translate: -50% 0;
+    display: flex;
+    padding: 0.3125rem;
+    border-radius: 99px;
+    background: #0d0d0d;
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.12), 0 10px 30px rgb(0 0 0 / 0.3);
+  }
+  .nav-item {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    height: 2.5rem;
+    padding-inline: 0.75rem;
+    border-radius: 99px;
+    color: #a8a8a8;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    transition: color 0.15s;
+    &:hover, &[aria-current='page'] { color: #fff; }
+    &:focus-visible { outline-color: #fff; outline-offset: -3px; }
+  }
+  .nav-icon {
+    width: 0;
+    height: 1.25rem;
+    opacity: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    transition: width 0.3s, opacity 0.2s;
+  }
+  .nav-label {
+    display: grid;
+    grid-template-columns: 1fr;
+    transition: grid-template-columns 0.3s, opacity 0.2s;
+    & > span { overflow: hidden; white-space: nowrap; }
+  }
+  /* Scrolling down shrinks the menu to icons. Pointing at it or tabbing to it opens it again. */
+  .nav[data-compact='true']:not(:hover, :focus-within) {
+    & .nav-icon { width: 1.25rem; opacity: 1; }
+    & .nav-label { grid-template-columns: 0fr; opacity: 0; }
+  }
+
+  .sheet-dialog {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    overflow: hidden;
+    background: none;
+    color: var(--color-ink);
+    &::backdrop { background: none; }
+  }
+  .sheet {
+    position: absolute;
+    inset: 1.75rem 0 0;
+    margin-inline: auto;
+    max-width: 80rem;
+    background: var(--color-paper);
+    border-radius: 2rem 2rem 0 0;
+    box-shadow: 0 40vh 0 var(--color-paper);
+    overflow: hidden;
+  }
+  .sheet-scroll {
+    height: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .sheet-handle {
+    position: absolute;
+    z-index: 1;
+    inset: 0 5rem auto;
+    height: 2.25rem;
+    cursor: grab;
+    touch-action: none;
+    &::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0.625rem;
+      width: 2.5rem;
+      height: 4px;
+      translate: -50% 0;
+      border-radius: 2px;
+      background: light-dark(#c4c4c4, #555);
+    }
+  }
+  .sheet-close {
+    position: absolute;
+    z-index: 2;
+    top: 0.75rem;
+    right: 1rem;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 99px;
+    background: var(--color-soft);
+    cursor: pointer;
+    &:hover { background: var(--color-line); }
+  }
+
+  .polaroid {
+    width: 15rem;
+    height: auto;
+    margin-inline: auto;
+    padding: 0.5rem;
+    background: #fff;
+    rotate: -2deg;
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.05), 0 14px 32px rgb(0 0 0 / 0.18);
+    transition: rotate 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    &:hover { rotate: 1deg; }
+  }
+
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 30;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    background: #111;
+    color: #fff;
+    &:focus { top: 1rem; }
+  }
+}
+
+@keyframes draw {
+  from { stroke-dashoffset: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root, .carousel { scroll-behavior: auto; }
+  *, ::before, ::after { animation: none !important; transition: none !important; }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
+}
