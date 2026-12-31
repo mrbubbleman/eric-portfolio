@@ -57,7 +57,7 @@ export function Meet() {
             fallback={<img src={photoLarge} alt="" className="size-full object-cover" />}
           />
         </div>
-        <p className="meet-side">Off the clock,{' '}<br />I go bouldering, play volleyball{' '}<br />and read manga like Berserk{' '}<br />and Oyasumi Punpun.</p>
+        <p className="meet-side">Off the clock,{' '}<br />I play volleyball{' '}<br />and read manga like Berserk{' '}<br />and Oyasumi Punpun.</p>
         {letters.map(({ letter, row, column }) => (
           <div key={`${row}-${column}`} className="meet-letter" data-row={row} style={{ gridArea: `${row} / ${column}` } as CSSProperties}>
             <ScrambleLetter delay={column * 60}>{letter}</ScrambleLetter>

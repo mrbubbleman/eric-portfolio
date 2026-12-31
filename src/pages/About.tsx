@@ -19,7 +19,7 @@ export function Component() {
             apps and APIs I use <strong>TypeScript</strong>, <strong>React</strong>, <strong>FastAPI</strong> and <strong>Django</strong>.
           </p>
           <p>
-            Outside of coding, I love <strong>bouldering</strong>, <strong>volleyball</strong> and reading manga like{' '}
+            Outside of coding, I love <strong>volleyball</strong> and reading manga like{' '}
             <strong>Berserk</strong> and <strong>Oyasumi Punpun</strong>.
           </p>
           <div className="mt-8"><PlusButton href={resumeUrl}>Read my resume</PlusButton></div>

@@ -22,8 +22,6 @@ hello(you) {
 meet(eric) {
   studied
     .at('U of Alberta');
-  climbs
-    .boulders();
   plays
     .volleyball();
   reads
