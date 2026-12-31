@@ -37,6 +37,5 @@ canvas, only while it is on screen, and lowers its resolution on slow devices. `
 
 ## The game
 
-The footer runs [Forkpoint](https://github.com/mrbubbleman/forkpoint) compiled to WebAssembly.
-`src/assets/forkpoint.wasm` is a copy of `web/forkpoint.wasm` from that repo. If the engine's `World`
-struct changes, update the offsets in `src/engine/forkpoint.ts` to match.
+The word game above the footer is `src/components/WordGame.tsx`, with its rules in `src/lib/wordGame.ts`. It picks from
+`src/data/answers.ts` and accepts any word in `src/assets/words.txt`, the five-letter words of the public domain ENABLE list.

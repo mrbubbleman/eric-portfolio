@@ -4,7 +4,7 @@ import { footerFrag } from '../gl/shaders'
 import { Shader } from '../gl/Shader'
 import { Logo } from './Logo'
 import { PlusButton } from './PlusButton'
-import { RinkGame } from './RinkGame'
+import { WordGame } from './WordGame'
 
 const snippets = [
   `def hello(self):
@@ -28,12 +28,12 @@ const snippets = [
 export function Footer() {
   return (
     <>
-      <section className="rink-section" aria-labelledby="rink-title">
-        <h2 id="rink-title" className="display text-center">Play a <span>60-second shift</span></h2>
+      <section className="word-section" aria-labelledby="word-title" data-cursor="guess(word);">
+        <h2 id="word-title" className="display text-center">Guess the <span>five-letter word</span></h2>
         <p className="mx-auto mt-5 max-w-md text-center text-muted">
-          This is Forkpoint, my game engine, running in your browser. Its AI plays both sides until you take over.
+          You have six tries. A green tile is in the right spot. An amber outline means the letter belongs somewhere else.
         </p>
-        <RinkGame />
+        <WordGame />
       </section>
       <footer className="footer" id="contact" data-tone="light" data-cursor="eric.connect();">
         <Shader frag={footerFrag} density={0.5} className="absolute inset-0" />

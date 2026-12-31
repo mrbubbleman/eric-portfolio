@@ -64,7 +64,6 @@ export const projects: readonly Project[] = [
     ],
     uses: ['C++', 'AVX2 SIMD', 'UDP sockets', 'CMake', 'WebAssembly', 'raylib'],
     repo: 'https://github.com/mrbubbleman/forkpoint',
-    note: 'The game at the bottom of this site runs on this engine.',
   },
   {
     id: 'social-network',
