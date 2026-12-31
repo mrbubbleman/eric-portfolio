@@ -1,7 +1,10 @@
 import type { FormEvent } from 'react'
 import { profile } from '../data/profile'
 
-const places = ['City of Calgary', 'Dell Technologies', 'Cybera', 'University of Alberta']
+const technologies = [
+  'Python', 'TypeScript', 'React', 'SQL Server', 'C++', 'FastAPI', 'Django', 'Azure Logic Apps', 'Docker', 'PostgreSQL',
+  'Pandas', 'TensorFlow',
+]
 
 export function Intro() {
   const write = (event: FormEvent<HTMLFormElement>) => {
@@ -11,10 +14,10 @@ export function Intro() {
   }
   return (
     <section className="intro">
-      <p className="sr-only">I’ve worked at the City of Calgary, Dell Technologies and Cybera, and studied at the University of Alberta.</p>
+      <p className="sr-only">Technologies I use: {technologies.join(', ')}.</p>
       <div className="marquee" aria-hidden="true">
         {[0, 1].map((copy) => (
-          <ul key={copy}>{[...places, ...places].map((place, i) => <li key={i} data-style={i % 4}>{place}</li>)}</ul>
+          <ul key={copy}>{technologies.map((name, i) => <li key={name} data-style={i % 4}>{name}</li>)}</ul>
         ))}
       </div>
       <h2>I find the slow step, then build software that does it.</h2>

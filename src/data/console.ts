@@ -24,21 +24,17 @@ meet(eric) {
     .at('U of Alberta');
   climbs
     .boulders();
+  plays
+    .volleyball();
   reads
-    .manga('Berserk');
+    .manga('Berserk')
+    .manga('Punpun');
 }`,
   experience: `// WORK HISTORY
 for (job of jobs) {
   find(slow_step);
   automate(slow_step);
   test(everything);
-}`,
-  live: `// CALGARY 311
-raw = await fetch(
-  'data.calgary.ca'
-);
-if (checks.fail()) {
-  publish(nothing);
 }`,
   work: `// PROJECTS
 rollback({

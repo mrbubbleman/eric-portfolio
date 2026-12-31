@@ -7,7 +7,6 @@ import { Closing } from '../sections/Closing'
 import { Experience } from '../sections/Experience'
 import { Hero } from '../sections/Hero'
 import { Intro } from '../sections/Intro'
-import { Live } from '../sections/Live'
 import { Meet } from '../sections/Meet'
 import { Problem } from '../sections/Problem'
 import { Projects } from '../sections/Projects'
@@ -24,7 +23,6 @@ export function Component() {
       <Problem />
       <Meet />
       <Experience />
-      <Live />
       <Projects />
       <section id="skills" className="skills-section">
         <h2 className="display">Tools, and<br /><span>where I used them</span></h2>

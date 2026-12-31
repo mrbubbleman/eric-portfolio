@@ -1,13 +1,3 @@
-/** Manual work found on the hero skyline, and what replaced it. Every number is from the resume. */
-export const findings = [
-  { found: '12,000 forms by hand', fixed: 'A Python service reads them now', x: 30, y: 50 },
-  { found: '3-month backlog', fixed: 'Cleared in 2 days', x: 73, y: 45 },
-  { found: '35 hrs/week reporting', fixed: 'Stored procedures do it', x: 5, y: 62 },
-  { found: '20 hrs/week collecting data', fixed: 'A daily pipeline does it', x: 62, y: 58 },
-  { found: '1.5 hours per document', fixed: 'Drafted in 1 minute', x: 16, y: 82 },
-  { found: '2,000 emails to send', fixed: 'Sent by one workflow', x: 48, y: 74 },
-] as const
-
 /** Big type for the scrolling "problem" sequence. */
 export const problems = [
   { lines: ['Forms', 'typed', 'by hand'], notes: ['form_001.pdf\nform_002.pdf\nform_003.pdf', 'copy\npaste\ncopy\npaste', '$ open scan.jpg\n$ retype\n$ close'] },

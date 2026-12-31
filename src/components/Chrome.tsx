@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
-import { Link, useLocation } from 'react-router'
+import { useLocation } from 'react-router'
 import { consoleBlocks } from '../data/console'
 
 const homeTabs = [
   ['top', 'Index.page'], ['problem', 'Problem.section'], ['eric', 'Eric.section'], ['experience', 'Experience.section'],
-  ['live', 'Calgary311.section'], ['work', 'Projects.section'], ['skills', 'Skills.section'],
+  ['work', 'Projects.section'], ['skills', 'Skills.section'],
 ] as const
 const aboutTabs = [
   ['about', 'About.page'], ['work-history', 'Work.section'], ['education', 'Education.section'], ['skills', 'Skills.section'],
@@ -51,30 +51,17 @@ function useScrollSpy(tabs: readonly (readonly [string, string])[], line: React.
   return active
 }
 
-/** The announcement, the editor tabs that track the page, and the console that prints along with it. */
+/** The editor tabs that track the page, and the console that prints along with it. */
 export function Chrome({ consoleOpen, onConsole }: { consoleOpen: boolean; onConsole: (open: boolean) => void }) {
   const { pathname } = useLocation()
-  const [news, setNews] = useState(true)
   const line = useRef<HTMLSpanElement>(null)
   const list = useRef<HTMLUListElement>(null)
   const tabs = pathname.startsWith('/about') ? aboutTabs : homeTabs
   const active = useScrollSpy(tabs, line, list)
 
-  useEffect(() => {
-    document.documentElement.style.setProperty('--news', news ? '2.5rem' : '0rem')
-  }, [news])
-
   return (
     <>
       <div className="chrome">
-        {news && (
-          <div className="news">
-            <span className="news-tag">Now</span>
-            <p>Building automation <span className="max-sm:hidden">that replaces manual work</span> at the <b>City of Calgary</b></p>
-            <Link to="/about#city-developer" className="news-link max-sm:hidden">See the job →</Link>
-            <button type="button" aria-label="Dismiss" className="news-close" onClick={() => setNews(false)}>×</button>
-          </div>
-        )}
         <div className="tabs">
           <ul ref={list}>
             {tabs.map(([id, label], i) => (

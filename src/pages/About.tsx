@@ -14,14 +14,14 @@ export function Component() {
         <div>
           <h1>Hey, I’m Eric Lee</h1>
           <p>
-            I’m a developer at <strong>the City of Calgary</strong>, where I build tools that replace manual, repetitive
-            work. I like finding the error-prone part of a process and building something dependable to fix it.
+            I’m a developer at the <strong>City of Calgary</strong>. I work with <strong>Python</strong>, <strong>SQL Server</strong>,{' '}
+            <strong>Azure Logic Apps</strong>, <strong>Power Automate</strong> and <strong>Copilot Studio</strong>. For web
+            apps and APIs I use <strong>TypeScript</strong>, <strong>React</strong>, <strong>FastAPI</strong> and <strong>Django</strong>.
           </p>
           <p>
-            Before that I worked with data at <strong>Dell Technologies</strong> and <strong>Cybera</strong>, and studied
-            computer science at the <strong>University of Alberta</strong>.
+            Outside of coding, I love <strong>bouldering</strong>, <strong>volleyball</strong> and reading manga like{' '}
+            <strong>Berserk</strong> and <strong>Oyasumi Punpun</strong>.
           </p>
-          <p>Outside of coding, I love <strong>bouldering</strong> and reading manga like <strong>Berserk</strong>.</p>
           <div className="mt-8"><PlusButton href={resumeUrl}>Read my resume</PlusButton></div>
         </div>
         <img
