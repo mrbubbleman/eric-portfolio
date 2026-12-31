@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 
-const siteTitle = 'Eric Lee YYC Portfolio'
+const siteTitle = 'eric lee yyc portfolio'
 
 /** Names the browser tab for a page, and restores the site title on leaving it. */
 export function useTitle(page: string) {
