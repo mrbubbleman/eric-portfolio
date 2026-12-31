@@ -33,7 +33,6 @@ export function Meet() {
       <div className="meet">
         <h2 className="sr-only">Hey, I’m Eric Lee</h2>
         <div className="meet-cells" aria-hidden="true">{cells.map((i) => <i key={i} />)}</div>
-        <p className="meet-lead">I like finding the error-prone part of a process and building something dependable to fix it.</p>
         <p className="meet-note"><span>Hello,<br />I am<br />Eric.</span><b>The<br />developer<br />behind this</b></p>
         <div
           ref={photo}

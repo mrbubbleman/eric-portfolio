@@ -3,7 +3,7 @@ import { useLocation } from 'react-router'
 import { consoleBlocks } from '../data/console'
 
 const homeTabs = [
-  ['top', 'Index.page'], ['problem', 'Problem.section'], ['eric', 'Eric.section'], ['experience', 'Experience.section'],
+  ['top', 'Index.page'], ['eric', 'Eric.section'], ['experience', 'Experience.section'],
   ['work', 'Projects.section'], ['skills', 'Skills.section'],
 ] as const
 const aboutTabs = [

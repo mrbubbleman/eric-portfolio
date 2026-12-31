@@ -1,7 +1,6 @@
 export const profile = {
   name: 'Eric Lee',
   email: 'elee01919@gmail.com',
-  intro: 'A software developer who builds backend services, data pipelines and automation that replace manual work.',
 } as const
 
 export const resumeUrl = '/Eric_Resume.pdf'

@@ -41,24 +41,6 @@ void main(){
   gl_FragColor=vec4(color,1.);
 }`
 
-/** A band of light sweeping down a field of dots. */
-export const scanFrag = `
-uniform float uBand,uPower,uRed;${HASH}
-void main(){
-  vec2 px=fromTop(),uv=px/uRes;
-  float x=(uv.x-.5)*2.,y=uv.y-uBand-x*x*.035;
-  float thin=exp(-pow(y/.045,2.)),wide=exp(-pow(y/.2,2.));
-  float side=exp(-x*x*2.6);
-  float light=mix(thin*.8+wide*.12,wide*.55,uRed)*side*uPower;
-  vec2 cell=fract(vec2(px.x+px.y*uRed*.35,px.y)/5.)-.5;
-  float dots=smoothstep(.45,.15,length(cell));
-  float grain=mix(.7,1.,noise(px*.05+uTime));
-  vec3 tint=mix(vec3(.5,.86,.68),vec3(.95,.06,.1),uRed);
-  vec3 color=vec3(.024,.071,.09)+tint*light*(.25+.75*dots)*grain;
-  color+=uRed*dots*vec3(.02,.045,.05)*uPower;
-  gl_FragColor=vec4(color,1.);
-}`
-
 /** The portrait in the site's greens. It resolves from blocks as you scroll, and shows true colour under the pointer. */
 export const portraitFrag = `
 uniform sampler2D uImage,uTrail;uniform float uReveal;${HASH}

@@ -1,10 +1,3 @@
-/** Big type for the scrolling "problem" sequence. */
-export const problems = [
-  { lines: ['Forms', 'typed', 'by hand'], notes: ['form_001.pdf\nform_002.pdf\nform_003.pdf', 'copy\npaste\ncopy\npaste', '$ open scan.jpg\n$ retype\n$ close'] },
-  { lines: ['Reports', 'keep', 'piling up'], notes: ['STATUS: overdue\nSTATUS: overdue', 'backlog += 1\nbacklog += 1', 'week 11\nweek 12\nweek 13'] },
-  { lines: ['Hours lost', 'every week'], notes: ['mon 09:00 export\nmon 11:00 fix dates', 'tue 09:00 export\ntue 11:00 fix dates', 'if temp > 100:\n  ask_someone()'] },
-] as const
-
 /** A few words per job for the stacked bars. The full bullet points are on the About page. */
 export const jobStories: Readonly<Record<string, { lead: string; wins: readonly (readonly [string, string])[]; colors: readonly [Rgb, Rgb] }>> = {
   'city-developer': {

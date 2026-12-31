@@ -20,7 +20,7 @@ npm run build    # type check, then build to dist/
 | Projects | `src/data/projects.ts` |
 | Skills | `src/data/skills.ts` |
 | Links | `src/data/profile.ts` |
-| Home page copy: the pinned sequence and job summaries | `src/data/home.ts` |
+| Home page job summaries | `src/data/home.ts` |
 | Code printed in the console panel | `src/data/console.ts` |
 | Resume | replace `public/Eric_Resume.pdf` (also served at `/resume`) |
 

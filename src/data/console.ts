@@ -11,13 +11,6 @@ hello(you) {
   eric.portfolio();
   print('Welcome');
 }`,
-  problem: `// THE PROBLEM
-!while (typing.byHand()) {
-!  hours
-!    .disappear();
-!  backlog
-!    .grows();
-!}`,
   eric: `// ERIC
 meet(eric) {
   studied

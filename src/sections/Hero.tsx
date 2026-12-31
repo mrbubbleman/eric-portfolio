@@ -35,7 +35,7 @@ export function Hero() {
           >Software developer</motion.span></span>
         </h1>
         <div>
-          <p>I’m {profile.name}, in Calgary. I build backend services, data pipelines and automation that take over work people were doing by hand.</p>
+          <p>I’m {profile.name}, in Calgary. I build backend services, data pipelines and automations that take over work people were doing by hand.</p>
           <div className="mt-6"><PlusButton to="/#work">See my projects</PlusButton></div>
         </div>
       </div>
