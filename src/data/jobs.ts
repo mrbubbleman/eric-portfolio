@@ -1,5 +1,9 @@
 import type { Tech } from './skills'
 
+type Rgb = readonly [number, number, number]
+/** The two colours that drift across a bar in the Experience section. */
+export type Gradient = readonly [Rgb, Rgb]
+
 export interface Job {
   id: string
   role: string
@@ -7,8 +11,10 @@ export interface Job {
   place: string
   start: string
   end: string
+  /** Word for word from the resume. */
   points: readonly string[]
   uses: readonly Tech[]
+  colors: Gradient
 }
 
 export const jobs: readonly Job[] = [
@@ -26,6 +32,7 @@ export const jobs: readonly Job[] = [
       'Delivered communications to 2,000+ internal users, saving ~150 hours, by deploying an email workflow with Python, the Outlook API, and Power Automate, using CI/CD and code reviews in Agile sprints',
     ],
     uses: ['Python', 'Azure Logic Apps', 'Copilot Studio', 'Power Automate'],
+    colors: [[0.95, 0.22, 0.1], [0.78, 0.8, 0.8]],
   },
   {
     id: 'city-student',
@@ -40,6 +47,7 @@ export const jobs: readonly Job[] = [
       'Validated ~40 sensor readings/day by adding checks for missing values, impossible temperatures, and bad timestamps',
     ],
     uses: ['Python', 'SQL', 'SQL Server', 'Azure Logic Apps'],
+    colors: [[0.55, 0.2, 0.7], [0.3, 0.12, 0.4]],
   },
   {
     id: 'dell',
@@ -54,6 +62,7 @@ export const jobs: readonly Job[] = [
       'Achieved ~91% accuracy classifying NBA players into 5 positions on held-out test data by prototyping and comparing 20 machine learning models, including XGBoost and TensorFlow neural networks',
     ],
     uses: ['Python', 'FastAPI', 'SQL', 'Pandas', 'Docker', 'GitHub', 'TensorFlow', 'XGBoost'],
+    colors: [[0.08, 0.55, 0.52], [0.1, 0.3, 0.34]],
   },
   {
     id: 'cybera',
@@ -67,12 +76,14 @@ export const jobs: readonly Job[] = [
       'Identified party voting patterns and topics across 150+ debates by building NLP pipelines with Python, spaCy, and Pandas',
     ],
     uses: ['Python', 'Beautiful Soup', 'spaCy', 'Pandas'],
+    colors: [[0.2, 0.62, 0.32], [0.62, 0.72, 0.3]],
   },
 ]
 
-export const education = {
+export const education: Readonly<Record<'school' | 'degree' | 'place' | 'year', string>> & { colors: Gradient } = {
   school: 'University of Alberta',
   degree: 'Bachelor of Science in Computer Science',
   place: 'Edmonton, Alberta',
   year: '2025',
-} as const
+  colors: [[0.1, 0.42, 0.24], [0.9, 0.68, 0.12]],
+}

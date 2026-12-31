@@ -39,12 +39,4 @@ where_used('Python');`,
 if (you.are_hiring()) {
   email(eric);
 }`,
-  about: `// ABOUT
-about(eric) {
-  return the_long_version;
-}`,
-  'work-history': `// WORK HISTORY
-jobs.forEach(read);`,
-  education: `// EDUCATION
-degree = 'BSc, CS';`,
 }

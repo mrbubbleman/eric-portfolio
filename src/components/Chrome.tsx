@@ -1,17 +1,13 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
-import { useLocation } from 'react-router'
 import { consoleBlocks } from '../data/console'
 
-const homeTabs = [
+const tabs = [
   ['top', 'Index.page'], ['eric', 'Eric.section'], ['experience', 'Experience.section'],
   ['work', 'Projects.section'], ['skills', 'Skills.section'],
 ] as const
-const aboutTabs = [
-  ['about', 'About.page'], ['work-history', 'Work.section'], ['education', 'Education.section'], ['skills', 'Skills.section'],
-] as const
 
 /** Follows which section is on screen, moves the progress line, and tells the nav bar what it is floating over. */
-function useScrollSpy(tabs: readonly (readonly [string, string])[], line: React.RefObject<HTMLElement | null>, list: React.RefObject<HTMLElement | null>) {
+function useScrollSpy(line: React.RefObject<HTMLElement | null>, list: React.RefObject<HTMLElement | null>) {
   const [active, setActive] = useState(0)
   useEffect(() => {
     let frame = 0
@@ -47,17 +43,15 @@ function useScrollSpy(tabs: readonly (readonly [string, string])[], line: React.
       window.removeEventListener('scroll', queue)
       window.removeEventListener('resize', queue)
     }
-  }, [tabs, line, list])
+  }, [line, list])
   return active
 }
 
 /** The editor tabs that track the page, and the console that prints along with it. */
 export function Chrome({ consoleOpen, onConsole }: { consoleOpen: boolean; onConsole: (open: boolean) => void }) {
-  const { pathname } = useLocation()
   const line = useRef<HTMLSpanElement>(null)
   const list = useRef<HTMLUListElement>(null)
-  const tabs = pathname.startsWith('/about') ? aboutTabs : homeTabs
-  const active = useScrollSpy(tabs, line, list)
+  const active = useScrollSpy(line, list)
 
   return (
     <>
@@ -84,7 +78,7 @@ export function Chrome({ consoleOpen, onConsole }: { consoleOpen: boolean; onCon
           </button>
         </div>
       </div>
-      <Console key={pathname.startsWith('/about') ? 'about' : 'home'} open={consoleOpen} ids={tabs.slice(0, active + 1).map(([id]) => id)} />
+      <Console open={consoleOpen} ids={tabs.slice(0, active + 1).map(([id]) => id)} />
     </>
   )
 }

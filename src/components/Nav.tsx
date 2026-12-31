@@ -1,4 +1,4 @@
-import { Link, NavLink, useLocation } from 'react-router'
+import { Link, useLocation } from 'react-router'
 import { profile, resumeUrl } from '../data/profile'
 import { Logo } from './Logo'
 
@@ -12,9 +12,8 @@ export function Nav() {
       </Link>
       <div className="nav-links">
         <Link to="/#work">Projects</Link>
-        <Link to="/#experience" className="max-md:hidden">Experience</Link>
+        <Link to="/#experience">Experience</Link>
         <Link to="/#skills" className="max-md:hidden">Skills</Link>
-        <NavLink to="/about">About</NavLink>
         <a href={resumeUrl}>Resume</a>
       </div>
       <a href={`mailto:${profile.email}`} className="nav-cta">

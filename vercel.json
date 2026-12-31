@@ -1,4 +1,7 @@
 {
-  "redirects": [{ "source": "/resume", "destination": "/Eric_Resume.pdf", "permanent": false }],
+  "redirects": [
+    { "source": "/resume", "destination": "/Eric_Resume.pdf", "permanent": false },
+    { "source": "/about", "destination": "/#experience", "permanent": false }
+  ],
   "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
 }

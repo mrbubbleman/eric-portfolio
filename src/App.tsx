@@ -26,7 +26,7 @@ function Layout() {
 
 function NotFound() {
   return (
-    <div className="about min-h-[70vh]">
+    <div className="missing">
       <h1>There’s no page here</h1>
       <p className="mt-4 text-muted">The link may be old. <Link className="link" to="/">See my work</Link></p>
     </div>
@@ -40,7 +40,6 @@ export const routes: RouteObject[] = [
     children: [
       // One optional-segment route, so opening a project never remounts the home page.
       { path: '/', Component: Home.Component, children: [{ path: 'work/:id', element: null }] },
-      { path: 'about', lazy: () => import('./pages/About') },
       { path: '*', Component: NotFound },
     ],
   },

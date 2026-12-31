@@ -427,18 +427,16 @@
     background: #14100f;
     & .display { position: relative; font-size: clamp(1.25rem, 2.3vw, 2.1rem); color: #fff; text-shadow: 0 1px 12px rgb(0 0 0 / 0.5); }
     & .job-dates { position: relative; font-size: 0.875rem; color: #fff; text-align: right; text-shadow: 0 1px 6px rgb(0 0 0 / 0.9); }
-    &:hover .display { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
   }
   .job {
-    padding: 4rem clamp(1rem, 6vw, 4.5rem) 6rem;
-    & h3 { max-width: 25rem; font-size: clamp(1.5rem, 2.4vw, 2.1rem); font-weight: 300; line-height: 1.1; letter-spacing: -0.035em; }
-    & dl { display: grid; gap: 1.75rem; max-width: 27rem; margin-top: 3rem; }
-    & dt { font-weight: 500; }
-    & dd { color: var(--color-muted); }
-    & ul { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 3rem; }
-    & li { padding: 0.35rem 0.65rem; border: 1px solid var(--color-line); border-radius: 0.45rem; font: 500 0.75rem var(--font-mono); color: var(--color-mint); }
+    display: grid;
+    gap: 1.75rem 3rem;
+    padding: 3.5rem clamp(1rem, 2.5vw, 2rem) 5rem;
+    scroll-margin-top: calc(var(--chrome) + (var(--i) + 1) * var(--bar));
+    & h4 { font-size: clamp(1.5rem, 2.4vw, 2.1rem); font-weight: 300; line-height: 1.1; letter-spacing: -0.035em; text-wrap: balance; }
+    & .points { font-size: 1.0625rem; }
   }
-  @media (min-width: 62rem) { .job dl { margin-left: 45%; } }
+  @media (min-width: 62rem) { .job:has(.points) { grid-template-columns: 1fr 2fr; } }
   @media (max-width: 48rem) { .job-bar .job-dates { font-size: 0.75rem; white-space: nowrap; & > span { display: none; } } }
   @media (max-width: 48rem), (max-height: 44rem) { .jobs { --bar: 3.75rem; } }
 
@@ -552,19 +550,16 @@
   .footer-main { margin-block: auto; padding: 12rem 1rem 3rem; text-align: center; & .raster { font-size: clamp(3rem, 8.6vw, 8.5rem); line-height: 0.9; } & p { margin-top: 1.5rem; font-size: 1.125rem; } }
   .footer-links { display: flex; justify-content: space-between; gap: 2rem; padding: 0 var(--gutter) 6rem; font-weight: 500; & ul { display: flex; flex-wrap: wrap; gap: 0.5rem; } & a { display: block; padding: 0.5rem 0.8rem; border-radius: 0.55rem; background: var(--color-deep); color: var(--color-accent); &:hover { background: var(--color-accent); color: var(--color-deep); } } }
 
-  /* About */
-  .about {
+  /* Page not found */
+  .missing {
+    min-height: 70vh;
     max-width: 72rem;
     margin-inline: auto;
     padding: calc(var(--chrome) + 4rem) var(--gutter) 6rem;
     & h1 { font-size: clamp(2.5rem, 5vw, 5rem); font-weight: 300; line-height: 1; letter-spacing: -0.045em; color: var(--color-accent); }
-    & > .display { margin-top: 7rem; }
-    & .skills { max-width: none; margin-top: 2.5rem; }
   }
-  .about-top { display: grid; gap: 3rem; align-items: center; & p { max-width: 34rem; margin-top: 1.25rem; font-size: 1.125rem; color: var(--color-muted); } & img { width: 100%; height: auto; border-radius: 1.4rem; } }
-  @media (min-width: 60rem) { .about-top { grid-template-columns: 1.3fr 1fr; } }
-  .about-jobs { margin-top: 2.5rem; & > li { display: grid; gap: 1.5rem 3rem; padding-block: 2.5rem; border-top: 1px solid var(--color-line); } & h3 { font-size: 1.375rem; letter-spacing: -0.03em; color: var(--color-accent); } }
-  @media (min-width: 52rem) { .about-jobs > li { grid-template-columns: 1fr 2fr; } }
+
+  /* Resume bullets, for jobs and projects */
   .points { list-style: square; padding-left: 1.1em; max-width: 44rem; line-height: 1.45; & > li + li { margin-top: 0.7em; } & > li::marker { color: var(--color-accent); } }
 
   /* Project sheet */

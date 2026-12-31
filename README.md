@@ -16,15 +16,14 @@ npm run build    # type check, then build to dist/
 
 | To change | Edit |
 | --- | --- |
-| Jobs and education | `src/data/jobs.ts` |
+| Jobs and education, word for word from the resume | `src/data/jobs.ts` |
 | Projects | `src/data/projects.ts` |
 | Skills | `src/data/skills.ts` |
 | Links | `src/data/profile.ts` |
-| Home page job summaries | `src/data/home.ts` |
 | Code printed in the console panel | `src/data/console.ts` |
 | Resume | replace `public/Eric_Resume.pdf` (also served at `/resume`) |
 
-The Skills section on the About page works out where each skill was used from the `uses` lists on jobs
+The Skills section works out where each skill was used from the `uses` lists on jobs
 and projects. Those lists are type checked, so a misspelled technology fails the build.
 
 ## Design

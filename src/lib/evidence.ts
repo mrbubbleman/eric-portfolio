@@ -11,7 +11,7 @@ export interface Evidence {
 
 const sources: readonly (Evidence & { uses: readonly Tech[] })[] = [
   ...jobs.map(({ id, role, company, start, end, uses }) => ({
-    href: `/about#${id}`,
+    href: `/#${id}`,
     title: `${role}, ${company}`,
     detail: `${start} to ${end}`,
     uses,

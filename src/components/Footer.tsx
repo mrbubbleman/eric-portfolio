@@ -51,7 +51,7 @@ export function Footer() {
           <ul>{socials.map(({ label, href }) => <li key={label}><a href={href}>{label}</a></li>)}</ul>
           <ul>
             <li><Link to="/">Home</Link></li>
-            <li><Link to="/about">About</Link></li>
+            <li><Link to="/#experience">Experience</Link></li>
             <li><a href={resumeUrl}>Resume</a></li>
           </ul>
         </div>

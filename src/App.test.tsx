@@ -38,10 +38,12 @@ async function visit(path: string) {
   return { router, ...view }
 }
 
-test('home links to every project and job', async () => {
+test('home links to every project and lists every job with its resume points', async () => {
   const { container } = await visit('/')
   for (const { id } of projects) expect(container.querySelector(`a[href="/work/${id}"]`), id).toBeTruthy()
-  for (const { id } of jobs) expect(container.querySelector(`a[href="/about#${id}"]`), id).toBeTruthy()
+  for (const { id, points } of jobs) {
+    expect([...container.querySelectorAll(`#${id} li`)].map((li) => li.textContent)).toEqual(points)
+  }
 })
 
 test('a card opens its sheet, and closing it returns home', async () => {
@@ -60,10 +62,8 @@ test('a shared project link opens directly, with its screenshots', async () => {
   expect(within(sheet).getByRole('link', { name: 'View on GitHub' }).getAttribute('href')).toBe('https://github.com/mrbubbleman/regulars')
 })
 
-test('about has a target for every job, and skills show where they were used', async () => {
-  const { container } = await visit('/about')
-  await screen.findByRole('heading', { name: 'Hey, I’m Eric Lee' })
-  for (const { id } of jobs) expect(container.querySelector(`#${id}`), id).toBeTruthy()
+test('skills show where they were used', async () => {
+  await visit('/')
   await userEvent.click(screen.getByRole('button', { name: 'C++' }))
   const heading = await screen.findByRole('heading', { name: 'Where I’ve used C++' })
   expect(within(heading.parentElement!).getByRole('link', { name: 'Forkpoint' }).getAttribute('href')).toBe('/work/forkpoint')
