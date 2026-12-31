@@ -8,6 +8,7 @@ import { projects } from './data/projects'
 
 class Observer {
   observe() {}
+  unobserve() {}
   disconnect() {}
 }
 
@@ -21,6 +22,7 @@ beforeEach(() => {
   vi.stubGlobal('fetch', () => Promise.reject(new Error('offline')))
   Element.prototype.scrollIntoView = () => {}
   Element.prototype.scrollTo = () => {}
+  HTMLCanvasElement.prototype.getContext = () => null
   HTMLDialogElement.prototype.showModal = function () { this.open = true }
   HTMLDialogElement.prototype.close = function () { this.open = false }
 })
@@ -39,6 +41,14 @@ test('home links to every project and job', async () => {
   const { container } = await visit('/')
   for (const { id } of projects) expect(container.querySelector(`a[href="/work/${id}"]`), id).toBeTruthy()
   for (const { id } of jobs) expect(container.querySelector(`a[href="/about#${id}"]`), id).toBeTruthy()
+})
+
+test('automating a finding on the skyline shows what replaced it', async () => {
+  await visit('/')
+  await userEvent.click(screen.getByRole('button', { name: 'Automate: 12,000 forms by hand' }))
+  expect(screen.getByRole('button', { name: 'A Python service reads them now' })).toBeTruthy()
+  // The next one opens by itself.
+  expect(screen.getByRole('button', { name: '3-month backlog' }).getAttribute('aria-expanded')).toBe('true')
 })
 
 test('a card opens its sheet, and closing it returns home', async () => {

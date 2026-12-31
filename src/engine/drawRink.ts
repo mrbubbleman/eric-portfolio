@@ -1,7 +1,8 @@
 import { PUCK, type Engine } from './forkpoint'
 
-const BLUE = '#1d4fc4'
-const RED = '#d2283c'
+const GREEN = '#5eff88'
+const RED = '#ff2a3c'
+const MARKING = '#2a9b5c'
 
 /** Metres shown across and down, with a little margin around the 60 x 26 m rink. */
 export const VIEW = { width: 62, height: 28 }
@@ -28,22 +29,22 @@ export function drawRink(canvas: HTMLCanvasElement, engine: Engine, playing: boo
   g.save()
   g.beginPath()
   g.roundRect(-30, -13, 60, 26, 8.5)
-  g.fillStyle = '#fff'
+  g.fillStyle = '#0b191b'
   g.fill()
   g.clip()
   g.lineWidth = 0.12
   g.globalAlpha = 0.5
   for (const x of [-20, 20]) for (const y of [-7, 7]) {
-    circle(x, y, 4.5, RED)
-    circle(x, y, 0.3, RED, true)
+    circle(x, y, 4.5, MARKING)
+    circle(x, y, 0.3, MARKING, true)
   }
-  circle(0, 0, 4.5, BLUE)
-  line(0, -13, 13, 0.3, RED)
-  for (const x of [-7.5, 7.5]) line(x, -13, 13, 0.3, BLUE)
-  for (const x of [-26, 26]) line(x, -13, 13, 0.1, RED)
+  circle(0, 0, 4.5, MARKING)
+  line(0, -13, 13, 0.3, MARKING)
+  for (const x of [-7.5, 7.5]) line(x, -13, 13, 0.3, MARKING)
+  for (const x of [-26, 26]) line(x, -13, 13, 0.1, MARKING)
   g.globalAlpha = 1
   for (const side of [-1, 1]) {
-    g.strokeStyle = RED
+    g.strokeStyle = MARKING
     g.lineWidth = 0.18
     g.strokeRect(side > 0 ? 26 : -27.1, -0.92, 1.1, 1.84)
   }
@@ -56,8 +57,8 @@ export function drawRink(canvas: HTMLCanvasElement, engine: Engine, playing: boo
   for (let i = 0; i < 12; i++) {
     const { x, y } = engine.body(i)
     const facing = engine.facing(i)
-    const color = i < 6 ? BLUE : RED
-    g.strokeStyle = '#2a2a2a'
+    const color = i < 6 ? GREEN : RED
+    g.strokeStyle = '#cdd6d8'
     g.lineWidth = size * 0.22
     g.lineCap = 'round'
     g.beginPath()
@@ -67,9 +68,9 @@ export function drawRink(canvas: HTMLCanvasElement, engine: Engine, playing: boo
     circle(x, y, size, color, true)
     if (i === me) {
       g.lineWidth = size * 0.28
-      circle(x, y, size * 1.6, '#111')
+      circle(x, y, size * 1.6, '#fff')
     }
   }
   const puck = engine.body(PUCK)
-  circle(puck.x, puck.y, size * 0.45, '#000', true)
+  circle(puck.x, puck.y, size * 0.45, '#fff', true)
 }

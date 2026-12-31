@@ -39,7 +39,7 @@ export function ProjectSheet({ project }: { project: Project }) {
     >
       <motion.div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 bg-black/45"
+        className="pointer-events-none fixed inset-0 bg-[#040c0e]/80"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
@@ -67,7 +67,7 @@ export function ProjectSheet({ project }: { project: Project }) {
         </button>
         <div className="sheet-scroll">
           <div className="column pt-14 pb-28">
-            <h2 id="project-title" className="heading text-3xl!">{project.title}</h2>
+            <h2 id="project-title" className="sheet-title">{project.title}</h2>
             <p className="mt-3 text-xl leading-snug text-muted">{project.summary}</p>
 
             {project.note && <p className="mt-3 text-muted">{project.note}</p>}

@@ -18,7 +18,7 @@ const directions: Partial<Record<string, readonly [number, number]>> = {
 }
 const keyName = (event: KeyboardEvent) => (event.key.length === 1 ? event.key.toLowerCase() : event.key)
 
-/** Forkpoint, compiled to WebAssembly. Its AI plays both sides until you take over blue. */
+/** Forkpoint, compiled to WebAssembly. Its AI plays both sides until you take over green. */
 export function RinkGame() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const engineRef = useRef<Engine>(null)
@@ -185,7 +185,7 @@ export function RinkGame() {
           ref={canvasRef}
           data-phase={phase}
           tabIndex={playing ? 0 : -1}
-          aria-label="Hockey rink seen from above. You play the blue team."
+          aria-label="Hockey rink seen from above. You play the green team."
           onKeyDown={onKeyDown}
           onKeyUp={(event) => keys.current.delete(keyName(event))}
           onBlur={() => keys.current.clear()}
@@ -202,7 +202,7 @@ export function RinkGame() {
         {!playing && status === 'ready' && (
           <div className="absolute inset-0 grid place-content-center justify-items-center gap-3">
             {phase === 'over' && (
-              <p role="status" className="rounded-full bg-white px-4 py-1.5 text-black shadow-md">
+              <p role="status" className="rounded-lg bg-pale px-4 py-1.5 text-deep">
                 {result}, {hud.you} to {hud.engine}
               </p>
             )}
@@ -225,7 +225,7 @@ export function RinkGame() {
           </>
         ) : (
           <p>
-            You’re blue, shooting right. Skate with the arrow keys or WASD, or hold where you want to go. Space shoots, K
+            You’re green, shooting right. Skate with the arrow keys or WASD, or hold where you want to go. Space shoots, K
             passes.
           </p>
         )}

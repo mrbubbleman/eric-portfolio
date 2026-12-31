@@ -1,6 +1,8 @@
+import { useState } from 'react'
 import { Link, Outlet, ScrollRestoration, type Location, type RouteObject } from 'react-router'
+import { Chrome } from './components/Chrome'
+import { CursorPill } from './components/CursorPill'
 import { Footer } from './components/Footer'
-import { Logo } from './components/Logo'
 import { Nav } from './components/Nav'
 import * as Home from './pages/Home'
 
@@ -8,27 +10,25 @@ import * as Home from './pages/Home'
 const scrollKey = ({ key, pathname, hash }: Location) => (key === 'default' ? pathname + hash : key)
 
 function Layout() {
+  const [consoleOpen, setConsoleOpen] = useState(true)
   return (
-    <>
+    <div className="app" data-console={consoleOpen}>
       <a href="#main" className="skip-link">Skip to content</a>
-      <div className="page">
-        <header className="flex justify-center pt-4">
-          <Link to="/" aria-label="Eric Lee, home" className="p-1"><Logo /></Link>
-        </header>
-        <main id="main"><Outlet /></main>
-      </div>
+      <Chrome consoleOpen={consoleOpen} onConsole={setConsoleOpen} />
+      <main id="main" tabIndex={-1}><Outlet /></main>
       <Footer />
       <Nav />
+      <CursorPill />
       <ScrollRestoration getKey={scrollKey} />
-    </>
+    </div>
   )
 }
 
 function NotFound() {
   return (
-    <div className="column min-h-[60vh] pt-24">
-      <h1 className="heading text-3xl!">There’s no page here</h1>
-      <p className="mt-3 text-muted">The link may be old. <Link className="link" to="/">See my work</Link></p>
+    <div className="about min-h-[70vh]">
+      <h1>There’s no page here</h1>
+      <p className="mt-4 text-muted">The link may be old. <Link className="link" to="/">See my work</Link></p>
     </div>
   )
 }
