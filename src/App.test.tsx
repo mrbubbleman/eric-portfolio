@@ -38,11 +38,11 @@ async function visit(path: string) {
   return { router, ...view }
 }
 
-test('home links to every project and lists every job with its resume points', async () => {
+test('home links to every project and lists every job with its resume points and tools', async () => {
   const { container } = await visit('/')
   for (const { id } of projects) expect(container.querySelector(`a[href="/work/${id}"]`), id).toBeTruthy()
-  for (const { id, points } of jobs) {
-    expect([...container.querySelectorAll(`#${id} li`)].map((li) => li.textContent)).toEqual(points)
+  for (const { id, points, uses } of jobs) {
+    expect([...container.querySelectorAll(`#${id} li`)].map((li) => li.textContent)).toEqual([...points, ...uses])
   }
 })
 

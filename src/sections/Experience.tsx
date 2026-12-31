@@ -38,9 +38,12 @@ export function Experience() {
     <section id="experience" className="experience" data-cursor="eric.automate();">
       <h2 className="display">Where I’ve<br />done it</h2>
       <div className="jobs">
-        {jobs.map(({ id, role, company, place, start, end, points, colors }, i) => (
+        {jobs.map(({ id, role, company, place, start, end, points, uses, colors }, i) => (
           <Entry key={id} id={id} index={i} name={company} place={place} dates={`${start} to ${end}`} title={role} colors={colors}>
-            <ul className="points">{points.map((point) => <li key={point}>{point}</li>)}</ul>
+            <div>
+              <ul className="points">{points.map((point) => <li key={point}>{point}</li>)}</ul>
+              <ul className="tools" aria-label="Built with">{uses.map((tech) => <li key={tech}>{tech}</li>)}</ul>
+            </div>
           </Entry>
         ))}
         <Entry
