@@ -37,7 +37,7 @@ export type Skill = (typeof skillGroups)[number]['skills'][number]
 /** Used in a project or job, but not listed as a skill on the resume. */
 type OtherTech =
   | 'AVX2 SIMD' | 'UDP sockets' | 'CMake' | 'WebAssembly' | 'raylib'
-  | 'PySpark' | 'Databricks'
+  | 'Supabase' | 'MapLibre' | 'Playwright'
   | 'Firebase' | 'Google Maps'
   | 'MediaPipe' | 'Streamlit' | 'XGBoost'
 

@@ -4,7 +4,7 @@ import { isIcon, PixelIcon, type IconName } from '../components/PixelIcon'
 import { socials } from '../data/profile'
 import { projects } from '../data/projects'
 
-const order = ['forkpoint', 'calgary-311', 'gym-buddy', 'social-network', 'qr-hunter']
+const order = ['forkpoint', 'regulars', 'gym-buddy', 'social-network', 'qr-hunter']
 const sorted = projects.toSorted((a, b) => order.indexOf(a.id) - order.indexOf(b.id))
 
 /** Tiles that dissolve into the page to show their description. The last one pointed at stays open. */

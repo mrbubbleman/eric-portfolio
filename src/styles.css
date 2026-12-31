@@ -551,6 +551,7 @@
   .sheet { position: absolute; inset: 1.75rem 0 0; margin-inline: auto; max-width: 80rem; background: var(--color-panel); border: 1px solid #2a4a4c; border-radius: 1.4rem 1.4rem 0 0; box-shadow: 0 40vh 0 var(--color-panel); overflow: hidden; }
   .sheet-scroll { height: 100%; overflow-y: auto; overscroll-behavior: contain; }
   .sheet-title { font-size: clamp(2.25rem, 5vw, 3.75rem); font-weight: 300; line-height: 1; letter-spacing: -0.045em; color: var(--color-accent); }
+  .shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(0.5rem, 2vw, 1.25rem); margin-top: 2.5rem; & img { width: 100%; height: auto; border: 1px solid #2a4a4c; border-radius: clamp(0.5rem, 2vw, 1.25rem); } }
   .sheet-handle { position: absolute; z-index: 1; inset: 0 5rem auto; height: 2.25rem; cursor: grab; touch-action: none; &::before { content: ''; position: absolute; left: 50%; top: 0.625rem; width: 2.5rem; height: 4px; translate: -50% 0; background: #547165; } }
   .sheet-close { position: absolute; z-index: 2; top: 0.75rem; right: 1rem; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 0.65rem; background: var(--color-accent); color: var(--color-deep); &:hover { background: var(--color-pale); } }
 

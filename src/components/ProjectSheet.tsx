@@ -3,7 +3,6 @@ import { useLayoutEffect, useRef, type ReactNode } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 import type { Project } from '../data/projects'
 import { useTitle } from '../lib/useTitle'
-import RequestsChart from './RequestsChart'
 
 /** A project's details, in a sheet over the home page. Close it with Escape, the button, a click outside, or a drag down. */
 export function ProjectSheet({ project }: { project: Project }) {
@@ -71,7 +70,11 @@ export function ProjectSheet({ project }: { project: Project }) {
             <p className="mt-3 text-xl leading-snug text-muted">{project.summary}</p>
 
             {project.note && <p className="mt-3 text-muted">{project.note}</p>}
-            {project.chart && <div className="mt-10"><RequestsChart /></div>}
+            {project.shots && (
+              <ul className="shots">
+                {project.shots.map(({ src, alt }) => <li key={src}><img src={src} alt={alt} width={390} height={844} /></li>)}
+              </ul>
+            )}
 
             <dl className="mt-10 grid gap-x-8 gap-y-6 sm:grid-cols-[1fr_2fr_1fr]">
               <Fact name="Type">{project.type}</Fact>

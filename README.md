@@ -27,9 +27,6 @@ npm run build    # type check, then build to dist/
 The Skills section on the About page works out where each skill was used from the `uses` lists on jobs
 and projects. Those lists are type checked, so a misspelled technology fails the build.
 
-The 311 chart shows saved counts first, then replaces them with a live query to
-[Open Calgary](https://data.calgary.ca/d/iahh-g8bj). If the query fails, the saved counts stay.
-
 ## Design
 
 The layout and motion are modelled on [ethiack.com](https://ethiack.com/). The code, shaders, artwork and copy here are

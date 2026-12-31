@@ -52,14 +52,11 @@ test('a card opens its sheet, and closing it returns home', async () => {
   await waitFor(() => expect(router.state.location.pathname).toBe('/'))
 })
 
-test('a shared 311 link opens directly, with a chart that works offline and by keyboard', async () => {
-  await visit('/work/calgary-311')
-  const chart = await screen.findByRole('slider')
-  expect(await screen.findByText(/Saved in December 2026/)).toBeTruthy()
-  expect(chart.getAttribute('aria-valuetext')).toBe('June 2026: 54,739 requests')
-  await act(async () => screen.getByRole('slider').focus())
-  await userEvent.keyboard('{ArrowRight}')
-  expect(screen.getByRole('slider').getAttribute('aria-valuetext')).toBe('July 2026: 53,015 requests')
+test('a shared project link opens directly, with its screenshots', async () => {
+  await visit('/work/regulars')
+  const sheet = await screen.findByRole('dialog', { name: 'Regulars' })
+  expect(within(sheet).getAllByRole('img')).toHaveLength(3)
+  expect(within(sheet).getByRole('link', { name: 'View on GitHub' }).getAttribute('href')).toBe('https://github.com/mrbubbleman/regulars')
 })
 
 test('about has a target for every job, and skills show where they were used', async () => {

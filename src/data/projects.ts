@@ -1,3 +1,6 @@
+import regularsFeed from '../assets/regulars-feed.webp'
+import regularsMap from '../assets/regulars-map.webp'
+import regularsRank from '../assets/regulars-rank.webp'
 import type { Tech } from './skills'
 
 export interface Project {
@@ -10,8 +13,8 @@ export interface Project {
   repo: string
   /** An extra line under the summary in the sheet. */
   note?: string
-  /** Shows the live 311 chart in the sheet. */
-  chart?: true
+  /** Phone screenshots shown in the sheet, 390 x 844. */
+  shots?: readonly { src: string; alt: string }[]
 }
 
 /** In carousel order. The carousel opens on the middle project, with its neighbours showing on both sides. */
@@ -29,19 +32,24 @@ export const projects: readonly Project[] = [
     repo: 'https://github.com/CMPUT301W23T14/QRHunter-App',
   },
   {
-    id: 'calgary-311',
-    title: 'Calgary 311 pipeline',
-    type: 'Data pipeline',
-    summary:
-      'An ETL pipeline that turns the City’s public 311 service requests into a star schema, to show which services are slowest to close and where the backlog is.',
+    id: 'regulars',
+    title: 'Regulars',
+    type: 'Web app',
+    summary: 'A shared coffee map for friends. Log the coffees you drink, rank your cafés, and see where friends would go back to.',
     points: [
-      'Downloads requests from the Open Calgary API page by page, retrying on errors, and keeps the raw files exactly as received',
-      'Cleans them with PySpark on Databricks, keeps the newest version of each request, and quarantines invalid rows with a reason',
-      'Runs 13 data quality checks before publishing one fact table and four dimensions; if any check fails, nothing is published',
+      'Ranks cafés by asking which of two you’d rather go back to; a binary search places a new café among 100 others in at most 7 questions',
+      'Matches people by taste, then uses the closest matches to predict how you’d score a café you haven’t tried',
+      'Keeps private accounts private in the database itself, with PostgreSQL row-level security rules covered by automated tests',
+      'Tests the whole app in Chromium at phone and desktop sizes with Playwright, including accessibility checks',
     ],
-    uses: ['Python', 'PySpark', 'Databricks', 'SQL', 'Pytest'],
-    repo: 'https://github.com/mrbubbleman/calgary311pipeline',
-    chart: true,
+    uses: ['TypeScript', 'React', 'Next.js', 'PostgreSQL', 'SQL', 'Supabase', 'MapLibre', 'Playwright'],
+    repo: 'https://github.com/mrbubbleman/regulars',
+    note: 'It runs as a demo with sample data for now. Shared accounts are built but not live yet.',
+    shots: [
+      { src: regularsFeed, alt: 'The feed, with coffees from friends and their scores' },
+      { src: regularsMap, alt: 'The map, with a cup for each café and a list below' },
+      { src: regularsRank, alt: 'A question asking which of two cafés you would rather go back to' },
+    ],
   },
   {
     id: 'forkpoint',
